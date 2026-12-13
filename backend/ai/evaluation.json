@@ -1,0 +1,191 @@
+{
+  "version": "tfidf-logreg-2026-12-13-l2_0.003",
+  "split": {
+    "train": 586,
+    "val": 128,
+    "test": 133
+  },
+  "selection": [
+    {
+      "l2": 0.0001,
+      "catMacroF1": 0.69707657453437,
+      "priMacroF1": 0.6061718010453966,
+      "score": 1.0001624750570683
+    },
+    {
+      "l2": 0.0005,
+      "catMacroF1": 0.756786631918846,
+      "priMacroF1": 0.6061718010453966,
+      "score": 1.0598725324415443
+    },
+    {
+      "l2": 0.001,
+      "catMacroF1": 0.756786631918846,
+      "priMacroF1": 0.617284284067992,
+      "score": 1.065428773952842
+    },
+    {
+      "l2": 0.003,
+      "catMacroF1": 0.7566471604207453,
+      "priMacroF1": 0.6217053798067904,
+      "score": 1.0674998503241406
+    }
+  ],
+  "routingThreshold": 0.85,
+  "test": {
+    "category": {
+      "accuracy": 0.8872180451127819,
+      "macroF1": 0.8595812748303013,
+      "per": [
+        {
+          "label": "IT",
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "f1": 0.9019607843137256,
+          "support": 25
+        },
+        {
+          "label": "FACILITIES",
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 22
+        },
+        {
+          "label": "FINANCE",
+          "precision": 0.9090909090909091,
+          "recall": 1,
+          "f1": 0.9523809523809523,
+          "support": 20
+        },
+        {
+          "label": "HR",
+          "precision": 0.7619047619047619,
+          "recall": 0.8,
+          "f1": 0.7804878048780488,
+          "support": 20
+        },
+        {
+          "label": "ADMINISTRATION",
+          "precision": 0.9375,
+          "recall": 0.7142857142857143,
+          "f1": 0.8108108108108109,
+          "support": 21
+        },
+        {
+          "label": "SECURITY",
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048,
+          "support": 21
+        },
+        {
+          "label": "OTHER",
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 4
+        }
+      ]
+    },
+    "priority": {
+      "accuracy": 0.6842105263157895,
+      "macroF1": 0.6268680305103014,
+      "per": [
+        {
+          "label": "LOW",
+          "precision": 0.7714285714285715,
+          "recall": 0.8181818181818182,
+          "f1": 0.7941176470588236,
+          "support": 33
+        },
+        {
+          "label": "MEDIUM",
+          "precision": 0.6744186046511628,
+          "recall": 0.6444444444444445,
+          "f1": 0.6590909090909091,
+          "support": 45
+        },
+        {
+          "label": "HIGH",
+          "precision": 0.7045454545454546,
+          "recall": 0.7380952380952381,
+          "f1": 0.7209302325581395,
+          "support": 42
+        },
+        {
+          "label": "URGENT",
+          "precision": 0.36363636363636365,
+          "recall": 0.3076923076923077,
+          "f1": 0.33333333333333337,
+          "support": 13
+        }
+      ]
+    },
+    "urgentRecall": 0.3076923076923077,
+    "handwrittenOnly": {
+      "accuracy": 0.7272727272727273,
+      "macroF1": 0.7009523809523809,
+      "per": [
+        {
+          "label": "IT",
+          "precision": 0.625,
+          "recall": 0.7142857142857143,
+          "f1": 0.6666666666666666,
+          "support": 7
+        },
+        {
+          "label": "FACILITIES",
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 13
+        },
+        {
+          "label": "FINANCE",
+          "precision": 0.6666666666666666,
+          "recall": 1,
+          "f1": 0.8,
+          "support": 4
+        },
+        {
+          "label": "HR",
+          "precision": 0.6153846153846154,
+          "recall": 0.6666666666666666,
+          "f1": 0.64,
+          "support": 12
+        },
+        {
+          "label": "ADMINISTRATION",
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333333333333333,
+          "support": 10
+        },
+        {
+          "label": "SECURITY",
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5
+        },
+        {
+          "label": "OTHER",
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 4
+        }
+      ]
+    },
+    "urgentFlagged": 11,
+    "urgentTotal": 13,
+    "latencyMs": 0.020554165413533835,
+    "routing": {
+      "threshold": 0.85,
+      "coverage": 0.7669172932330827,
+      "precision": 0.9607843137254902,
+      "routed": 102
+    }
+  }
+}

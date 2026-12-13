@@ -1,0 +1,63 @@
+# Local demo stack.
+#   docker compose up -d db mailpit          -> only infrastructure (run API/web with npm)
+#   docker compose --profile app up -d --build  -> full stack on http://localhost:8080
+name: resolvedesk
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: resolvedesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_only}
+      POSTGRES_DB: resolvedesk
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolvedesk -d resolvedesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # web inbox: http://localhost:8025
+
+  api:
+    profiles: [app]
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      mailpit: { condition: service_started }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://resolvedesk:${POSTGRES_PASSWORD:-local_dev_only}@db:5432/resolvedesk
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env (32+ chars)}
+      FRONTEND_ORIGIN: http://localhost:8080
+      APP_URL: http://localhost:8080
+      COOKIE_SECURE: "false" # plain http on localhost; use true behind HTTPS
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      UPLOAD_DIR: /data/uploads
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    volumes:
+      - uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    profiles: [app]
+    build: ./frontend
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  uploads:
